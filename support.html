@@ -11,26 +11,29 @@
 @font-face{font-family:P;src:url(fonts/pretendard-500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:P;src:url(fonts/pretendard-700.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:P;src:url(fonts/pretendard-900.woff2) format("woff2");font-weight:900;font-display:swap}
-:root{color-scheme:light dark;--bg:#F6F2E8;--card:#FFFFFF;--line:#E0D8C8;--ink:#0B1B33;--muted:#5C6472;--accent:#0B7A70;--on-accent:#FFFFFF;--nav:rgba(246,242,232,.74);--lime:#C8FF2E;--on-lime:#17160F;--lime-line:#5E8C00;--lime-soft:color-mix(in srgb,var(--lime) 14%,var(--card))}
-@media (prefers-color-scheme:dark){:root{--bg:#000000;--card:#111214;--line:#2A2B30;--ink:#FFFFFF;--muted:#A6A6AD;--accent:#40D9C4;--on-accent:#03110F;--nav:rgba(12,12,13,.68);--lime-line:#C8FF2E;--lime-soft:color-mix(in srgb,var(--lime) 6%,var(--card))}}
-/* 형광 라임(앱 Palette.lime과 같은 값·규칙, 2026-11-20): 늘 바탕으로 쓰고 위 글씨는 검정 #17160F. 글씨 색·경고에는 쓰지 않는다. 선은 밝은 화면에서 진한 연두 #5E8C00(형광은 흰 바탕에서 안 보임). */
+/* 모양 기준: 앱 디자인 'A 볼트'(2026-11-27, 첫 화면 index.html과 같은 값). 어두운 화면 하나로 통일. 주인공 색은 형광 라임 하나(단추·링크·강조), 라임 위 글씨는 검정 #11130A(흰 글씨를 올리지 않는다), 작은 라임 글씨는 어두운 바탕에서만(--lt·--ll, 인쇄에서는 진한 연두). 카드는 위가 밝은 그라데이션 + 밝은 테두리(--glass). */
+:root{color-scheme:dark;--bg:#0B0F12;--card:#161C21;--card-top:#222A30;--edge:#3A454D;--edge-low:#1F272D;--ink:#F4F7F8;--muted:#8A959C;--line:#242C32;--lime:#C8FF2E;--on-lime:#11130A;--lt:#C8FF2E;--ll:#C8FF2E;--soft:rgba(200,255,46,.09);--glass:linear-gradient(var(--card-top),var(--card)) padding-box,linear-gradient(var(--edge),var(--edge-low)) border-box}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.75 P,-apple-system,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
-a{color:var(--accent)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
-.nav{position:sticky;top:10px;z-index:40;padding:0 12px;margin-top:10px}
-.nav .bar{max-width:1160px;margin:0 auto;display:flex;align-items:center;gap:4px;padding:6px 6px 6px 16px;border-radius:999px;background:var(--nav);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border:1px solid var(--line)}
+::selection{background:var(--lime);color:var(--on-lime)}
+a{color:var(--lt);text-underline-offset:.18em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:6px}
+.nav{position:sticky;top:0;z-index:40;background:rgba(11,15,18,.8);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 1px 0 var(--line)}
+.nav .bar{max-width:1160px;margin:0 auto;display:flex;align-items:center;gap:4px;padding:9px 20px}
 .logo{display:flex;align-items:center;gap:9px;font-weight:900;letter-spacing:.14em;font-size:18px;color:var(--ink);text-decoration:none;margin-right:auto}
 .logo svg{width:40px;height:16px;flex:none}
-.nav .links{display:none}
-.nav .links a{padding:8px 13px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
-.nav .links a:hover,.nav .links a[aria-current]{background:color-mix(in srgb,var(--ink) 8%,transparent)}
-.pill{display:inline-flex;align-items:center;font-weight:700;font-size:14px;text-decoration:none;color:var(--on-lime);background:var(--lime);box-shadow:inset 0 0 0 1px var(--lime-line);padding:9px 16px;border-radius:999px;white-space:nowrap}
+.nav .links{display:none;margin-right:8px}
+.nav .links a{padding:8px 13px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;transition:background-color .2s}
+.nav .links a:hover,.nav .links a[aria-current]{background:rgba(244,247,248,.08)}
+/* 단추: 라임 바탕·검정 글씨·살짝 기울인 모서리 8px. 기울인 바탕은 ::before라 글씨는 똑바로 선다. */
+.pill{position:relative;isolation:isolate;display:inline-flex;align-items:center;font-weight:700;font-size:14px;text-decoration:none;color:var(--on-lime);background:none;padding:9px 16px;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.pill::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:8px;background:var(--lime);transform:skewX(-8deg);transition:filter .15s}
+.pill:active{transform:scale(.96)}.pill:active::before{filter:brightness(.9)}
 @media (min-width:720px){.nav .links{display:flex}}
 main{max-width:760px;margin:0 auto;padding:44px 20px 72px}
 h1{font-weight:900;font-size:clamp(30px,5.4vw,46px);line-height:1.2;letter-spacing:-.025em;margin:0 0 8px}
-h1::before{content:"";display:block;width:44px;height:8px;border-radius:99px;background:var(--lime);box-shadow:inset 0 0 0 1px var(--lime-line);margin:0 0 18px}
+h1::before{content:"";display:block;width:44px;height:8px;border-radius:2px;background:var(--lime);transform:skewX(-24deg);transform-origin:0 100%;margin:0 0 18px}
 h2{font-weight:900;font-size:21px;line-height:1.4;letter-spacing:-.01em;margin:44px 0 10px}
 h3{font-weight:700;font-size:17px;line-height:1.5;margin:28px 0 6px}
 p,ul{margin:10px 0}
@@ -38,14 +41,14 @@ ul{padding-left:22px}
 li{margin:4px 0}
 strong{font-weight:700}
 .date{color:var(--muted);font-size:14px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin:18px 0}
+.box{background:var(--glass);border:1px solid transparent;border-radius:20px;padding:18px 20px;margin:18px 0}
 .box strong{font-weight:900}
-.scroll{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+.scroll{overflow-x:auto;border-radius:14px;border:1px solid var(--edge-low)}
 table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px;background:var(--card)}
 th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
 tr:first-child th,tr:first-child td{border-top:0}th:first-child,td:first-child{border-left:0}th:last-child,td:last-child{border-right:0}tr:last-child th,tr:last-child td{border-bottom:0}
-th{background:var(--lime-soft);font-weight:700;width:8.5em}
-.promise{background:var(--card);background:var(--lime-soft);border:2px solid var(--lime-line);border-radius:22px;padding:22px 22px 16px;margin:24px 0}
+th{background:var(--soft);font-weight:700;width:8.5em}
+.promise{background:linear-gradient(var(--card-top),var(--card));border:1.5px solid var(--ll);border-radius:22px;padding:22px 22px 16px;margin:24px 0}
 .promise h2{font-size:22px;line-height:1.4;margin:0 0 12px}
 .promise p{margin:12px 0}
 .promise strong{display:block;font-weight:900}
@@ -54,7 +57,15 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 footer .in{max-width:760px;margin:0 auto;padding:32px 20px 52px}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:12px}
 footer nav a{color:var(--ink);text-decoration:none;font-weight:700}
+footer nav a:hover{color:var(--lt)}
 footer p{margin:6px 0}
+/* 종이: 흰 바탕에 검은 글씨로 읽히게(어두운 화면 색을 종이 색으로 바꾼다) */
+@media print{
+  :root{--bg:#fff;--card:#fff;--card-top:#fff;--edge:#B9C1BE;--edge-low:#B9C1BE;--ink:#0E1316;--muted:#4A545A;--line:#B9C1BE;--lt:#3F6200;--ll:#5E8C00;--soft:#F1F4EA}
+  .nav{display:none}
+  main{padding-top:0}
+  .scroll{overflow:visible}table{min-width:0}
+}
 </style>
 <link rel="icon" href="img/icon-180.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
