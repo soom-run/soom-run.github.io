@@ -22,7 +22,8 @@
    지킬 것: ① 검색에 잡히지 않게 robots noindex를 지우지 않고, 다른 페이지·sitemap에서 이 페이지로 연결하지 않는다. ② TestFlight 설치 링크를 이 페이지에 넣지 않는다(링크는 메일·1:1 글로만).
    ③ 광고가 되는 말(출시일·가격·구매 권유·SNS 팔로우)을 넣지 않는다. ④ 단추·화면 이름은 앱 코드와 Apple 공식 TestFlight 안내(testflight.apple.com 한국어)에서 확인한 이름만 쓴다.
    그림 규칙: SOOM 화면과 SOOM을 연결할 때 iPhone이 띄우는 '건강 접근' 창은 시뮬레이터 캡처(건강 데이터 없음, 누를 곳에 라임 테두리를 그려 넣음 — 원본 만들기는 docs/launch/ops.md 0장).
-   App Store·TestFlight 화면은 시뮬레이터에 없어 간단한 그림(.mock)으로 그렸다 — 확인한 단추 이름만 적고, 모르는 부분은 빈 막대로 둔다. */
+   TestFlight 화면은 대표님 아이폰 캡처(2026-11-28, iOS 27 — 이름·이메일·다른 앱이 보이지 않게 잘라 씀). 찍을 수 없는 '수락'·'설치'·'업데이트'는 그 캡처에서 단추 글자만 바꿔 만들고 그렇게 적는다.
+   App Store 검색, 받은 링크, 캡처 뒤 목록은 간단한 그림(.mock) — 확인한 단추 이름만 적고, 모르는 부분은 빈 막대로 둔다. */
 @font-face{font-family:P;src:url(fonts/pretendard-500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:P;src:url(fonts/pretendard-700.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:P;src:url(fonts/pretendard-900.woff2) format("woff2");font-weight:900;font-display:swap}
@@ -78,6 +79,7 @@ p,li,figcaption,h2,h3{text-wrap:pretty}
 .step>h2{display:flex;align-items:flex-start;gap:12px;margin:30px 0 12px;font-size:22px;line-height:32px}
 .shot{margin:14px 0 6px}
 .shot img{display:block;width:100%;max-width:360px;height:auto;border-radius:14px;border:1px solid var(--edge);background:var(--bg)}
+.shot.icon img{max-width:96px;border-radius:12px}
 .shot figcaption,.mock figcaption{color:var(--muted);font-size:13px;line-height:1.6;margin-top:6px}
 /* Apple 화면을 흉내 내지 않은 간단한 그림. 누를 곳(.tap)만 라임 테두리로 짚는다. */
 .mock{margin:14px 0 6px;max-width:360px}
@@ -94,24 +96,14 @@ img.mico{background:none}
 .mopt b{display:block;font-weight:700}
 .mopt span{display:block;color:var(--muted);font-size:13px}
 .tap{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--lime)}
-.mseq{display:flex;flex-wrap:wrap;align-items:center;gap:10px 8px;padding:2px}
-.mseq i{font-style:normal;color:var(--muted)}
 /* 그림(.mock) 안의 부품: 어느 앱의 화면인지(.mhead), 모르는 부분은 빈 막대(.msk), 번호(.tn) */
 .mhead{display:flex;align-items:center;gap:8px;margin:0;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.02em}
 .mhead::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--muted)}
 .msk{display:block;height:10px;border-radius:5px;background:var(--key)}
 .msk.s{width:52%}.msk.m{width:76%}
-.mtxt .msk{margin-top:8px;background:var(--edge-low)}
 .mfield{border-radius:10px;padding:9px 12px;background:var(--key);color:var(--muted)}
 .mbubble{justify-self:start;max-width:92%;border-radius:16px 16px 16px 4px;padding:10px 14px 14px;background:var(--key)}
 .mlink{display:inline-block;margin-top:8px;border-radius:6px;padding:1px 4px;color:var(--lt);font-weight:700;text-decoration:underline;text-underline-offset:.18em}
-.mapp{display:grid;justify-items:center;gap:6px;width:76px;font-size:12px;font-weight:700}
-.mapp img{display:block;width:56px;height:56px;border-radius:13px;border:1px solid var(--edge)}
-.mdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#FF9F0A;margin-right:4px;vertical-align:1px}
-.mrow.end{justify-content:flex-end}
-.mrow.line{border-top:1px solid var(--line);padding-top:12px}
-.msw{position:relative;flex:none;width:44px;height:26px;border-radius:13px;background:var(--lime)}
-.msw::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff}
 .mshotarea{position:relative;height:120px;border-radius:12px;background:var(--key)}
 .mthumb{position:absolute;left:12px;bottom:12px;width:38px;height:68px;border-radius:7px;background:var(--card-top);border:2px solid var(--ink)}
 .mmenu{display:grid;gap:10px;border-radius:12px;padding:12px;background:var(--bg)}
@@ -217,23 +209,10 @@ footer p{margin:6px 0}
 <li>이어서 <strong>'설치'</strong>를 눌러요.</li>
 <li>설치가 끝나면 단추가 <strong>'열기'</strong>로 바뀌어요. 눌러서 SOOM을 열어요.</li>
 </ol>
-<figure class="mock">
-<div class="scr">
-<p class="mhead">TestFlight</p>
-<div class="mrow"><img class="mico" src="img/icon-180.png" width="44" height="44" alt=""><div class="mtxt"><b>SOOM</b><span>단추가 이 순서로 바뀌어요</span></div></div>
-<div class="mseq"><span class="mbtn tap">수락</span><i aria-hidden="true">→</i><span class="mbtn tap">설치</span><i aria-hidden="true">→</i><span class="mbtn tap">열기</span></div>
-</div>
-<figcaption>그림이에요. 실제 화면과 모양이 조금 달라요.</figcaption>
-</figure>
+<figure class="shot"><img src="img/beta-tf-install.jpg" width="590" height="426" alt="TestFlight의 SOOM 줄. 오른쪽 단추가 1번 '수락', 2번 '설치', 3번 '열기' 순서로 바뀌는 모습" loading="lazy"><figcaption>TestFlight 화면 · 같은 줄의 단추가 1 → 2 → 3 순서로 바뀌어요. '수락'과 '설치'는 실제 화면에서 단추 글자만 바꿔 만든 그림이라 조금 다를 수 있어요.</figcaption></figure>
 <p class="small">'수락' 없이 '설치'만 보이면 '설치'를 누르면 돼요.</p>
 <p>홈 화면에도 SOOM 아이콘이 생겨요. 다음부터는 여기서 열면 돼요.</p>
-<figure class="mock">
-<div class="scr">
-<p class="mhead">iPhone 홈 화면</p>
-<div class="mapp"><img src="img/icon-180.png" width="56" height="56" alt=""><span><i class="mdot" aria-hidden="true"></i>SOOM</span></div>
-</div>
-<figcaption>이름 옆의 주황색 점은 베타 앱이라는 표시예요.</figcaption>
-</figure>
+<figure class="shot icon"><img src="img/beta-tf-home.jpg" width="136" height="150" alt="iPhone 홈 화면의 SOOM 아이콘. 이름 앞에 노란 점이 있다." loading="lazy"><figcaption>실제 화면 · 이름 앞의 노란 점은 베타 앱이라는 표시예요.</figcaption></figure>
 </section>
 
 <section class="step" id="s4">
@@ -305,13 +284,22 @@ footer p{margin:6px 0}
 <h2><span class="n" aria-hidden="true">6</span>의견 보내기</h2>
 <p>불편하거나 이상한 화면을 보면 알려 주세요. 두 가지 방법이 있어요.</p>
 
-<h3>방법 1. 화면을 캡처해서 보내기</h3>
+<h3>방법 1. TestFlight 앱에서 보내기</h3>
+<p class="substep"><span class="tn" aria-hidden="true">1</span><span>TestFlight 앱을 열고 SOOM을 누른 뒤, <strong>'피드백 보내기'</strong>를 눌러요.</span></p>
+<figure class="shot"><img src="img/beta-tf-page.jpg" width="590" height="646" alt="TestFlight의 SOOM 화면. '열기' 옆의 '피드백 보내기' 단추에 표시가 되어 있다." loading="lazy"><figcaption>실제 화면 · TestFlight의 SOOM 화면</figcaption></figure>
+<p class="substep"><span class="tn" aria-hidden="true">2</span><span>캡처를 함께 보내려면 <strong>'스크린샷 포함'</strong>, 글만 보내려면 <strong>'스크린샷을 포함하지 않음'</strong>을 눌러요.</span></p>
+<figure class="shot"><img src="img/beta-tf-ask.jpg" width="590" height="349" alt="'베타 피드백 보내기' 창. '스크린샷 포함', '스크린샷을 포함하지 않음', '취소' 단추가 있다." loading="lazy"><figcaption>실제 화면</figcaption></figure>
+<p class="substep"><span class="tn" aria-hidden="true">3</span><span>무엇이 이상했는지 적고, <strong>오른쪽 위의 ↑ 단추</strong>를 눌러 보내요.</span></p>
+<figure class="shot"><img src="img/beta-tf-form.jpg" width="590" height="582" alt="'피드백 보내기' 화면. 글 적는 칸에 1번, 오른쪽 위 화살표 단추에 2번 표시가 되어 있다." loading="lazy"><figcaption>실제 화면 · 1번 칸에 적고 2번 ↑ 단추</figcaption></figure>
+<p class="small">적는 칸 아래에 '이메일 공유' 칸이 있어요. 거기 있는 이메일은 개발자에게 보여요.</p>
+
+<h3>방법 2. 화면을 캡처해서 바로 보내기</h3>
 <ol>
 <li>SOOM에서 그 화면을 캡처해요. <strong>측면 버튼과 음량 높이기 버튼</strong>을 함께 눌렀다 떼요.</li>
 <li>화면 <strong>왼쪽 아래에 나오는 작은 그림</strong>을 눌러요.</li>
 <li>가리고 싶은 곳을 펜으로 가린 뒤 <strong>'완료'</strong>를 눌러요.</li>
 <li><strong>'베타 피드백 공유'</strong>를 눌러요.</li>
-<li>무엇이 이상했는지 한 줄 적고 <strong>'제출'</strong>을 눌러요.</li>
+<li>방법 1의 3번과 같은 화면이 나와요. 적고 보내요.</li>
 </ol>
 <figure class="mock">
 <div class="scr">
@@ -320,37 +308,19 @@ footer p{margin:6px 0}
 <p class="mhint"><span class="tn">2</span> 왼쪽 아래 작은 그림</p>
 <div class="mmenu"><span class="msk m" aria-hidden="true"></span><span class="mbtn wide tap">베타 피드백 공유</span><span class="msk s" aria-hidden="true"></span></div>
 <p class="mhint"><span class="tn">4</span> '완료'를 누르면 나오는 목록에서</p>
-<div class="mfield">무엇이 이상했는지 한 줄</div>
-<div class="mrow end"><span class="mbtn tap">제출</span></div>
-<p class="mhint"><span class="tn">5</span> 적고 '제출'</p>
 </div>
 <figcaption>그림이에요. 실제 화면과 모양이 조금 달라요.</figcaption>
 </figure>
 <p class="small">홈 버튼이 있는 iPhone은 측면 버튼과 홈 버튼을 함께 눌러 캡처해요.</p>
 <p class="small">작은 그림 없이 캡처한 화면이 바로 크게 열리면 3번부터 하면 돼요. '완료'가 글자 대신 ✓ 모양으로 보일 수도 있어요.</p>
-
-<h3>방법 2. TestFlight 앱에서 보내기</h3>
-<ol>
-<li>TestFlight 앱을 열고 SOOM을 눌러요.</li>
-<li><strong>'베타 피드백 보내기'</strong>를 눌러요.</li>
-<li>캡처를 붙일지 고르고, 설명을 적은 뒤 <strong>'제출'</strong>을 눌러요.</li>
-</ol>
-<figure class="mock">
-<div class="scr">
-<p class="mhead">TestFlight · SOOM</p>
-<div class="mrow"><img class="mico" src="img/icon-180.png" width="44" height="44" alt=""><div class="mtxt"><b>SOOM</b><span class="msk s" aria-hidden="true"></span></div></div>
-<span class="mbtn wide tap">베타 피드백 보내기</span>
-</div>
-<figcaption>그림이에요. 실제 화면과 모양이 조금 달라요.</figcaption>
-</figure>
-<p class="small">앱이 갑자기 꺼졌다면 TestFlight가 무슨 일이 있었는지 물어요. '공유'를 누르고, 그때 하던 일을 적은 뒤 '제출'을 눌러 주세요.</p>
+<p class="small">앱이 갑자기 꺼졌다면 TestFlight가 무슨 일이 있었는지 물어요. '공유'를 누르고, 그때 하던 일을 적어 보내 주세요.</p>
 
 <div class="box">
 <h2>보내기 전에 확인해 주세요</h2>
 <ul>
 <li>캡처에는 화면에 보이는 것이 그대로 담겨요. <strong>경로 지도는 집이나 회사 위치를 드러낼 수 있어요.</strong> 지도가 필요 없으면 지도가 없는 화면을 캡처해 주세요.</li>
 <li>보여 주고 싶지 않은 숫자(심박, 수면 등)는 펜으로 가려 주세요.</li>
-<li>이메일 칸은 비워 둬도 돼요. 적으면 개발자에게 보여요.</li>
+<li>'이메일 공유' 칸의 이메일은 개발자에게 보여요. 알리고 싶지 않으면 그 칸을 비우고 보내 주세요.</li>
 <li>보낸 캡처와 의견은 개발자가 보게 돼요. 그때의 기기 정보(기기 종류, iOS 버전, 통신사, 시간대, 배터리, 저장 공간 등)도 함께 전달돼요.</li>
 <li>TestFlight로 보낸 의견은 Apple에도 전달돼요.</li>
 </ul>
@@ -360,19 +330,10 @@ footer p{margin:6px 0}
 <section class="step" id="s7">
 <h2><span class="n" aria-hidden="true">7</span>새 버전으로 업데이트하기</h2>
 <p>베타 기간에는 고친 버전이 새로 올라와요. 새 버전이 나오면 TestFlight가 알림으로 알려 줘요.</p>
-<ol>
-<li>TestFlight 앱을 열고 SOOM을 눌러요.</li>
-<li><strong>'업데이트'</strong>를 눌러요.</li>
-</ol>
-<figure class="mock">
-<div class="scr">
-<p class="mhead">TestFlight · SOOM</p>
-<div class="mrow"><img class="mico" src="img/icon-180.png" width="44" height="44" alt=""><div class="mtxt"><b>SOOM</b><span>새 버전이 있을 때</span></div><span class="mbtn tap">업데이트</span></div>
-<div class="mrow line"><div class="mtxt"><b>자동 업데이트</b><span>켜 두면 알아서 설치돼요</span></div><span class="msw" aria-hidden="true"></span></div>
-</div>
-<figcaption>그림이에요. 실제 화면과 모양이 조금 달라요.</figcaption>
-</figure>
-<p>같은 화면에서 <strong>'자동 업데이트'</strong>를 켜 두면 새 버전이 알아서 설치돼요.</p>
+<p class="substep"><span class="tn" aria-hidden="true">1</span><span>TestFlight 앱을 열어요. 새 버전이 있으면 SOOM 옆 단추가 <strong>'업데이트'</strong>로 바뀌어 있어요. 눌러요.</span></p>
+<figure class="shot"><img src="img/beta-tf-update.jpg" width="590" height="142" alt="TestFlight의 SOOM 줄. 오른쪽 '업데이트' 단추에 표시가 되어 있다." loading="lazy"><figcaption>TestFlight 화면 · 실제 화면에서 단추 글자만 바꿔 만든 그림이에요.</figcaption></figure>
+<p class="substep"><span class="tn" aria-hidden="true">2</span><span>매번 누르기 번거로우면, SOOM을 누르고 아래로 내려 <strong>'자동 업데이트'</strong>를 켜 두세요. 새 버전이 알아서 설치돼요.</span></p>
+<figure class="shot"><img src="img/beta-tf-auto.jpg" width="590" height="308" alt="TestFlight의 SOOM 화면 아래쪽. '자동 업데이트' 스위치에 표시가 되어 있고, 그 아래에 '푸시 알림'과 '이메일 알림' 스위치가 있다." loading="lazy"><figcaption>실제 화면 · '푸시 알림'이 켜져 있어야 새 버전 알림이 와요</figcaption></figure>
 <p class="small">업데이트해도 내 설정과 메모는 그대로예요. 베타 버전은 쓸 수 있는 기간이 정해져 있고, 남은 날은 TestFlight의 SOOM 이름 아래에 보여요.</p>
 </section>
 
@@ -409,6 +370,7 @@ footer p{margin:6px 0}
 <li><strong>테스트 그만두기</strong> — TestFlight 앱에서 SOOM을 누르고, 맨 아래로 내려 '테스트 중단'을 눌러요.</li>
 <li><strong>앱 지우기</strong> — 홈 화면에서 SOOM을 길게 눌러 지워요. SOOM이 이 iPhone에 저장한 분석 결과와 설정이 함께 지워져요.</li>
 </ul>
+<figure class="shot"><img src="img/beta-tf-stop.jpg" width="590" height="316" alt="TestFlight의 SOOM 화면 맨 아래. 빨간 글씨 '테스트 중단' 단추에 표시가 되어 있다." loading="lazy"><figcaption>실제 화면 · TestFlight의 SOOM 화면 맨 아래</figcaption></figure>
 <p class="small">러닝 기록은 건강 앱에 그대로 남아요. SOOM은 건강 앱의 기록을 지우거나 바꾸지 않아요.</p>
 </section>
 
