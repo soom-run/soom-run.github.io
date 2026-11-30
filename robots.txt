@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://soomrun.com/sitemap.xml
+
+#DaumWebMasterTool:c74e4457e688f8bd07f0a9754ed412df7de787dc4e7ea66eb17c93ac028a0305:iwMqM3vBlimAAHTqYfhJpg==
