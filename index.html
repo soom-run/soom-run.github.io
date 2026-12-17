@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-KYC4l1Om5LxesvgzYDBUynSiVpNiwevp1yTEa+ZWXLo='; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-18A8XlDoHMQnoUu2Daq33/AQcIsei7gJNMQe4ecRw+o='; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>SOOM — Apple Watch 그대로, 기록을 훈련으로</title>
 <meta name="description" content="SOOM은 Apple Watch로 달린 기록을 iPhone 안에서 분석하는 러닝 앱이에요. 러닝 날씨, 코치 메모, 회복과 컨디션, 훈련 계획까지 한 앱에. 가입 없이 써요.">
@@ -498,7 +498,8 @@ footer p{margin:6px 0}
       </dl>
       <ul>
         <li>대한민국에서 달리는 만 19세 이상, iOS 17 이상 iPhone을 쓰는 분</li>
-        <li>iPhone과 Apple Watch로 일주일에 한 번 이상 달리는 분(평소엔 Apple Watch, 달릴 땐 다른 시계여도 괜찮아요)</li>
+        <li>달린 기록이 iPhone 건강 앱에 저장되는 분 — Apple Watch, 또는 다른 러닝 시계(그 시계의 iPhone 앱에서 건강 앱으로 운동 기록을 보내도록 켠 경우)</li>
+        <li>다른 러닝 시계 기록은 그 시계의 iPhone 앱이 건강 앱에 넘겨주는 항목만큼 분석해요. 거리·시간·페이스·칼로리, 주간 훈련량과 훈련 계획표는 나와요. 경로나 러닝 중 자세한 자료가 넘어오지 않으면 지도·그래프·1km 구간 기록·같은 코스 비교·지난 러닝의 날씨·경사 보정이 빠지고, 심박 자료가 적으면 심박 구간·체력 나이·컨디션 같은 지표가 빠지거나 덜 정확할 수 있어요. 베타 동안 이런 곳에 안내가 뜨도록 고쳐 가고 있어요</li>
         <li>선정되면 평소처럼 달리고, 짧은 설문에 3번 답해요(신청 2분 · 중간 5분 · 마지막 10분)</li>
         <li>베타 기간에는 모든 기능을 써 볼 수 있어요</li>
         <li>신청 때 연락처는 이메일 하나만 받아요(이름·전화번호는 받지 않아요). 성별, 연령대, 러닝 습관도 여쭤요. 이메일은 선정 결과와 베타 안내에만 쓰고, 늦어도 베타 테스트가 끝나고 7일 안에 모두 지워요</li>
@@ -560,7 +561,7 @@ footer p{margin:6px 0}
   // 친구에게 보내기: 휴대폰 공유 창, 없으면 주소 복사(바깥 요청·기록 없음)
   var sb=q('[data-share]'),sm=q('[data-share-msg]'),su='https://soomrun.com/';
   if(sb){sb.addEventListener('click',function(){
-    if(navigator.share){navigator.share({title:'SOOM 베타 테스터 모집',text:'SOOM 베타 테스터를 모집해요. 12월 27일(일)까지 신청할 수 있고, 선정되면 바로 먼저 써 볼 수 있어요. Apple Watch로 달린다면 2분이면 신청해요.',url:su}).catch(function(){});return;}
+    if(navigator.share){navigator.share({title:'SOOM 베타 테스터 모집',text:'SOOM 베타 테스터를 모집해요. 12월 27일(일)까지 신청할 수 있고, 선정되면 바로 먼저 써 볼 수 있어요. 달린 기록이 iPhone 건강 앱에 저장된다면 2분이면 신청해요.',url:su}).catch(function(){});return;}
     var say=function(t){if(sm)sm.textContent=t;};
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(su).then(function(){say('주소를 복사했어요. 친구에게 붙여 넣어 보내 주세요.');},function(){say(su);});}
     else{say(su);}
